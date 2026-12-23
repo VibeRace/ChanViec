@@ -51,6 +51,8 @@ function doiTrang({ dau = false } = {}) {
   if (raDon) $('kq-tua').focus({ preventScroll: true });
 }
 addEventListener('hashchange', () => doiTrang());
+/** Đang ở đúng hash đó (tải lại trang, hoặc bấm Back về) thì không có hashchange, nên phải tự đổi trang. */
+const toi = (hash) => { if (location.hash === hash) doiTrang(); else location.hash = hash; };
 
 // ---------- Ảnh: gửi hoặc lưu ----------
 
@@ -207,7 +209,7 @@ donE.addEventListener('submit', async (e) => {
   e.preventDefault(); lan = 0;
   const kq = await raDon(so + 1); if (!kq) return;
   if (kq !== 'dung') { so++; ghi(K_SO, String(so)); ghi(K_TEN, gon($('ten').value, 30)); }
-  location.hash = '#to-don';
+  toi('#to-don');
 });
 $('viet-lai').addEventListener('click', () => { lan++; raDon(so); });
 $('don-khac').addEventListener('click', () => { location.hash = '#don'; });

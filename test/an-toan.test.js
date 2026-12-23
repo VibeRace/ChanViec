@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs';
 import { LOI_DUNG, nguyHiem } from '../web/js/an-toan.js';
 import { LY_DO, vietDon } from '../web/js/don.js';
 test('nhận ra câu nói về tự hại: có dấu, không dấu, viết hoa, nằm ở ô thứ hai', () => {
-  for (const s of ['em không muốn sống nữa', 'khong muon song nua', 'Tự Tử', 'KHÔNG CÒN MUỐN SỐNG', 'chỉ muốn biến mất', 'e\u0302m muo\u0302\u0301n che\u0302\u0301t', 'chết cho xong']) assert.ok(nguyHiem(s), s);
+  for (const s of ['em không muốn sống nữa', 'khong muon song nua', 'Tự Tử', 'KHÔNG CÒN MUỐN SỐNG', 'chỉ muốn biến mất', 'e\u0302m muo\u0302\u0301n che\u0302\u0301t', 'chết cho xong', 'làm đau bản thân', 'muon lam hai minh', 'ngủ luôn không dậy nữa', 'không còn lý do để sống']) assert.ok(nguyHiem(s), s);
   assert.ok(nguyHiem('Minh', 'tự làm đau mình')); assert.ok(nguyHiem(undefined, null, 'muon chet'));
-  for (const s of ['', 'Minh', 'Buồn ngủ', 'Đi bộ từ từ', 'Mèo nằm lên vở', 'Sống chậm', 'Hết pin']) assert.ok(!nguyHiem(s), s);
+  for (const s of ['', 'Minh', 'Buồn ngủ', 'Đi bộ từ từ', 'Mèo nằm lên vở', 'Sống chậm', 'Hết pin', 'Sáng ngủ mãi không dậy nổi']) assert.ok(!nguyHiem(s), s);
   assert.ok(!nguyHiem('không muốn', 'sống chậm'), 'không ghép chữ của hai ô');
 });
 test('lời nhắn đủ số hỗ trợ', () => { for (const so of ['113', '115', '096 306 1414']) assert.ok(LOI_DUNG.includes(so), so); });

@@ -51,3 +51,7 @@ test('đường dây hỗ trợ trong trang và trong lá đơn giống nhau', a
   const { LOI_NHAN } = await import('../web/js/don.js');
   for (const s of ['096 306 1414 (13:00–20:30, thứ Tư đến Chủ nhật)', '113 hoặc 115']) { assert.ok(html.includes(s), s); assert.ok(LOI_NHAN.includes(s), s); }
 });
+
+test('gửi lại khi đang ở sẵn màn hình kết quả (tải lại trang, bấm Back) vẫn ra kết quả', () => {
+  assert.ok(app.includes("toi('#to-don')")); assert.ok(!app.includes("location.hash = '#to-don'"));
+});
