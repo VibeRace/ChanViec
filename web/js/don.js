@@ -1,4 +1,5 @@
 /** Lá đơn nghỉ việc không gửi. Không có DOM. `dau`: chữ trên con dấu, mỗi phần tử một dòng. */
+import { nguyHiem } from './an-toan.js';
 
 export const gon = (s, max = 40) => [...String(s ?? '').normalize('NFC').replace(/\s+/g, ' ').trim()].slice(0, max).join('').trim();
 export const LY_DO = [
@@ -22,8 +23,9 @@ export const MUC = [
 ];
 const bam = (s) => { let n = 7; for (const k of s) n = (n * 31 + k.codePointAt(0)) >>> 0; return n; };
 
-/** `lan`: số lần bấm "Viết lại"; `conTet`: số ngày tới Tết hoặc null; `so`: lá đơn thứ mấy. */
+/** `lan`: số lần bấm "Viết lại"; `conTet`: số ngày tới Tết hoặc null; `so`: lá đơn thứ mấy. Trả { muc: 'dung' } nếu cần dừng đùa. */
 export function vietDon({ lyDo, muc, ten, them, lan = 0, conTet = null, so = 1 }) {
+  if (nguyHiem(ten, them)) return { muc: 'dung' };
   const l = LY_DO.find((x) => x.id === lyDo), m = MUC.find((x) => x.id === muc);
   if (!l) return { loi: 'Chọn lý do muốn nghỉ đã nhé.', o: 'ly-do' };
   if (!m) return { loi: 'Chọn mức độ chán.', o: 'muc' };

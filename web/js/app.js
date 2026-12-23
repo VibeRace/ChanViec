@@ -1,5 +1,6 @@
 import { LEN, bamLen, dai, docCaiDat, docLen, docLuong, dongHo, khoaNgay, lenCua, loiCaiDat, ngayLe, quyDoi, sapNghi, tien, tienMs, toiLuong, toiTet, trangThai } from './gio.js';
 import { DAU, MAT, TU_DIEN, cauNoi, danhHieu, doan } from './chu.js';
+import { LOI_DUNG, TUA_DUNG } from './an-toan.js';
 import { LOI_NHAN, LY_DO, MUC, gon, soDon, vietDon } from './don.js';
 import { NHAN_TIN, NHOM_NHAN } from './nhan.js';
 import { O_NAM, kyTong, so as soChu, tongNam } from './nam.js';
@@ -83,6 +84,7 @@ async function oAnh(canvas, tenFile, moTa, lop) {
 async function moPhieu(p, tenFile) {
   try { $('hop-anh-than').replaceChildren(await oAnh(vePhieu(p), tenFile, `${p.tua}, ${p.tren}: ${p.so} ${p.duoi}. ${p.dong.map((x) => x.join(': ')).join('. ')}. ${p.nhanDanhHieu}: ${p.danhHieu}.`)); }
   catch (e) { bao(e.message); return; }
+  if (dangGia) return; // sếp tới trong lúc đang vẽ ảnh
   chu('hop-anh-tua', p.tua); $('hop-anh').showModal(); $('hop-anh-tua').focus({ preventScroll: true });
 }
 $('hop-anh').addEventListener('click', (e) => { if (e.target === $('hop-anh') || e.target.closest('[data-dong]')) $('hop-anh').close(); });
@@ -128,9 +130,10 @@ function ve() {
 
   chu('nghi-nay', nghiHan ? (cd.nghiNgay === khoa ? 'Hôm nay tôi đi làm lại' : 'Hôm nay vẫn làm') : 'Hôm nay tôi nghỉ');
   $('moi-nam').hidden = ![11, 0].includes(now.getMonth());
-  // Vừa hết giờ, hoặc mở trang lần đầu sau giờ về: ăn mừng một lần mỗi ngày.
-  if (t.loai === 'sau' && loaiCu !== 'sau' && !dangGia && !$('trang-gio').hidden && doc(K_VE) !== khoaNgay(now)) { ghi(K_VE, khoaNgay(now)); phaoGiay(PHAO, document.body, 150); rung([60, 60, 160]); }
-  loaiCu = t.loai;
+  // Vừa hết giờ, hoặc mở trang lần đầu sau giờ về: ăn mừng một lần mỗi ngày. Đang che màn hình hay ở trang khác thì để dành tới lúc quay lại.
+  const vuaHet = t.loai === 'sau' && loaiCu !== 'sau', thay = !dangGia && !$('trang-gio').hidden;
+  if (vuaHet && thay && doc(K_VE) !== khoaNgay(now)) { ghi(K_VE, khoaNgay(now)); phaoGiay(PHAO, document.body, 150); rung([60, 60, 160]); }
+  if (!vuaHet || thay) loaiCu = t.loai;
 }
 /** Tiền nhảy từng đồng nên cập nhật nhanh; không có lương hoặc máy giảm chuyển động thì mỗi giây một lần. */
 let nhip;
@@ -189,6 +192,9 @@ async function raDon(soMoi) {
     const o = $(`o-${r.o}`).querySelector('input'); o.focus({ preventScroll: true }); o.closest('fieldset').scrollIntoView({ block: 'center' });
     return false;
   }
+  const dung = r.muc === 'dung';
+  chu('kq-tua', dung ? TUA_DUNG : 'Đơn đã viết, chưa gửi'); $('viet-lai').hidden = dung;
+  if (dung) { $('kq-than').replaceChildren(h('p', { class: 'that-long' }, LOI_DUNG)); $('loi-nhan').hidden = true; coDon = true; return 'dung'; }
   const n = `Ngày ${ngayChu(now)}`, s = soDon(soMoi);
   try { $('kq-than').replaceChildren(await oAnh(veDon(r, n, s), 'don-nghi-viec-chua-gui.png', `${s}. ${r.mo} ${r.ly} ${r.xin} Người làm đơn: ${r.ten}. Con dấu: ${r.dau.join(' ')}.`, { giay: veDon(r, n, s, 'giay'), dau: veDon(r, n, s, 'dau') })); }
   catch (e) { chu('loi', e.message); return false; }
@@ -199,8 +205,9 @@ async function raDon(soMoi) {
 donE.addEventListener('input', () => chu('loi', ''));
 donE.addEventListener('submit', async (e) => {
   e.preventDefault(); lan = 0;
-  if (!await raDon(so + 1)) return;
-  so++; ghi(K_SO, String(so)); ghi(K_TEN, gon($('ten').value, 30)); location.hash = '#to-don';
+  const kq = await raDon(so + 1); if (!kq) return;
+  if (kq !== 'dung') { so++; ghi(K_SO, String(so)); ghi(K_TEN, gon($('ten').value, 30)); }
+  location.hash = '#to-don';
 });
 $('viet-lai').addEventListener('click', () => { lan++; raDon(so); });
 $('don-khac').addEventListener('click', () => { location.hash = '#don'; });

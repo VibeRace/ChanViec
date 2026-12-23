@@ -136,6 +136,7 @@ footer { margin-top: 28px; display: grid; gap: 6px; }
 
 /* ---------- Bảng tính của nút "Sếp tới!": cố ý xấu và sáng, không theo chế độ tối ---------- */
 .gia, .gia body { background: #fff; overflow: hidden; }
+.gia #bao { display: none; }
 #bang-tinh { position: fixed; inset: 0; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto; color-scheme: light; background: #fff; color: #222; font: 13px/1.4 Arial, Helvetica, sans-serif; }
 .bt-tua { padding: 9px 12px 2px; font-size: 16px; }
 .bt-menu { display: flex; gap: 15px; padding: 3px 12px 8px; color: #444; overflow: hidden; white-space: nowrap; }

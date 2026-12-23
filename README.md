@@ -38,6 +38,7 @@ npm test
 | `web/js/hinh.js` | Hình vẽ, dùng chung cho SVG và Canvas |
 | `web/js/hieu-ung.js` | Pháo giấy, rung máy; tôn trọng “Giảm chuyển động” |
 | `web/js/anh.js` | Vẽ ảnh bằng Canvas |
+| `web/js/an-toan.js` | Nhận ra câu nói về tự hại trong ô tự viết để thôi đùa và đưa lời nhắn; ba trang Chán Tết, Chán Việc, Chán Học dùng cùng danh sách từ |
 | `web/js/app.js` | Giao diện |
 | `test/anh-thu.html` | Vẽ thử ảnh, `web/mau.png` và biểu tượng (mở từ thư mục gốc) |
 
@@ -55,7 +56,7 @@ Máy dịch nằm trong `web/js/nhan.js`, từ điển trong `web/js/chu.js`, l�
 
 - **Ngày Tết** trong `web/js/gio.js` có tới 2028. Hết bảng thì trang thôi đếm. Đừng lấy ngày từ lịch âm của trình duyệt: năm 2027 nó lệch một ngày.
 - **Ngày lễ** trong `web/js/gio.js`: Tết, Giỗ Tổ, ngày liền kề Quốc khánh và nghỉ bù mới có tới 2027. Lịch năm sau thường công bố vào khoảng tháng 10.
-- **Số khẩn cấp** trong `web/index.html` và `web/js/don.js`: 113 và 115 dự kiến hợp nhất trong năm 2027.
+- **Số khẩn cấp** trong `web/index.html`, `web/js/don.js` và `web/js/an-toan.js`: 113 và 115 dự kiến hợp nhất trong năm 2027.
 - **Giá phở, cà phê** trong `web/js/gio.js` là ước chừng.
 
 Giấy phép [MIT](LICENSE).
