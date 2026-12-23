@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Trang không được phép gửi dữ liệu đi đâu: connect-src 'none'. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Chán Việc: đồng hồ đếm tới giờ về</title>
+<link rel="canonical" href="https://viberace.github.io/ChanViec/">
+<meta name="description" content="Chán việc, nhưng mai vẫn đi làm. Đồng hồ đếm tới giờ về và tiền công từng giây, lá đơn nghỉ việc không bao giờ gửi, máy dịch tin nhắn công sở, tổng kết năm đi làm và nút “Sếp tới!”. Không cài đặt, không gửi dữ liệu đi đâu.">
+<meta property="og:title" content="Chán việc, nhưng mai vẫn đi làm">
+<meta property="og:description" content="Đồng hồ đếm tới giờ về, lá đơn nghỉ việc không bao giờ gửi, và nút “Sếp tới!”.">
+<meta property="og:url" content="https://viberace.github.io/ChanViec/">
+<meta property="og:image" content="https://viberace.github.io/ChanViec/mau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phiếu tự chấm công 84% cạnh lá đơn xin nghỉ việc đóng dấu Chờ thưởng Tết">
+<meta property="og:site_name" content="Chán Việc">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17614a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div id="that">
+<header>
+  <div class="khung dau">
+    <a class="ten" href="#dong-ho"><img src="icon.svg" alt="" width="30" height="30">Chán Việc</a>
+    <nav aria-label="Trang"><a id="tab-gio" href="#dong-ho">Đồng hồ</a><a id="tab-don" href="#don">Đơn nghỉ</a><a id="tab-khe" href="#noi-kheo">Nói khéo</a><a id="tab-nam" href="#tong-ket">Tổng kết</a></nav>
+  </div>
+</header>
+
+<main class="khung">
+  <section id="trang-gio">
+    <h1 class="an">Đồng hồ đếm tới giờ về</h1>
+    <div class="ban">
+      <div class="ban-tren">
+        <div>
+          <p id="nhan" class="nhan"></p>
+          <p id="con" class="con"></p>
+        </div>
+        <div id="mat"></div>
+      </div>
+      <p id="noi" class="noi"></p>
+      <div id="thanh"><div class="ray"><div class="da"></div></div><div id="di"></div></div>
+      <p id="phan" class="phan"></p>
+      <div id="khoi-tien" hidden><p class="nhan">Hôm nay đã kiếm được</p><p id="tien"></p><p id="quy-doi" class="nhan"></p></div>
+      <button id="moi-luong" class="nut vang" type="button">Nhập lương để đếm tiền từng giây</button>
+    </div>
+    <dl class="moc">
+      <div><dt id="moc-ten">Cuối tuần</dt><dd id="moc-tuan"></dd></div>
+      <div><dt>Ngày lương</dt><dd id="moc-luong"></dd></div>
+      <div id="o-tet"><dt>Tết</dt><dd id="moc-tet"></dd></div>
+    </dl>
+    <a id="moi-nam" class="nut vang" href="#tong-ket" hidden></a>
+    <div class="hai-nut"><button id="khoe" class="nut chinh" type="button">Xuất phiếu</button><button id="nghi-nay" class="nut" type="button"></button></div>
+    <div class="the">
+      <h2>Nghỉ lén có lương</h2>
+      <div id="len"></div>
+      <p id="len-tong" class="mo nho"></p>
+    </div>
+    <details id="cai-dat" class="the">
+      <summary>Giờ làm và lương của bạn</summary>
+      <form id="cd" novalidate>
+        <div class="doi"><div class="o"><label for="vao">Giờ vào</label><input id="vao" type="time"></div><div class="o"><label for="ra">Giờ về</label><input id="ra" type="time"></div></div>
+        <div class="doi"><div class="o"><label for="nghiTu">Nghỉ trưa từ</label><input id="nghiTu" type="time"></div><div class="o"><label for="nghiDen">đến</label><input id="nghiDen" type="time"></div></div>
+        <fieldset><legend>Ngày đi làm</legend><div id="ngay-lam" class="chon tuan"></div></fieldset>
+        <div class="doi"><div class="o"><label for="luong">Lương tháng <span class="mo">(triệu, tùy chọn)</span></label><input id="luong" type="text" inputmode="decimal" autocomplete="off" placeholder="vd: 15"></div><div class="o"><label for="ngay-luong">Lương về ngày</label><input id="ngay-luong" type="number" inputmode="numeric" min="1" max="31"></div></div>
+        <label class="gat"><input id="le" type="checkbox">Nghỉ các ngày lễ</label>
+        <fieldset><legend>Kỳ nghỉ riêng <span class="mo">(Tết của công ty, phép dài; tùy chọn)</span></legend><div class="doi"><div class="o"><label for="nghiTuNgay">Từ ngày</label><input id="nghiTuNgay" type="date"></div><div class="o"><label for="nghiDenNgay">đến hết</label><input id="nghiDenNgay" type="date"></div></div></fieldset>
+        <label class="gat"><input id="hien-tien" type="checkbox">Hiện số tiền trên ảnh chia sẻ</label>
+        <p class="mo nho">Lương chỉ lưu trong trình duyệt này. Đừng nhập trên máy dùng chung.</p>
+        <p id="cd-loi" class="loi" role="alert"></p>
+        <div class="hai-nut"><button class="nut chinh" type="submit">Lưu</button><button id="xoa" class="nut" type="button">Xóa hết dữ liệu</button></div>
+      </form>
+    </details>
+  </section>
+
+  <section id="trang-don" hidden>
+    <form id="phieu-don" novalidate>
+      <h1>Đơn xin nghỉ việc</h1>
+      <p class="mo">Viết cho nhẹ người. Lá đơn này không gửi đi đâu cả.</p>
+      <div class="the">
+        <fieldset><legend>Vì sao muốn nghỉ?</legend><div id="o-ly-do" class="chon"></div></fieldset>
+        <fieldset><legend>Chán tới mức nào?</legend><div id="o-muc" class="chon ba"></div></fieldset>
+        <div class="o"><label for="ten">Người làm đơn <span class="mo">(tùy chọn)</span></label><input id="ten" name="ten" type="text" maxlength="30" autocomplete="off" placeholder="vd: Minh"></div>
+        <div class="o"><label for="them">Tự viết lý do <span class="mo">(để trống thì phòng nhân sự viết giúp)</span></label><input id="them" name="them" type="text" maxlength="90" autocomplete="off" placeholder="vd: Máy pha cà phê hỏng từ tháng Mười"></div>
+        <p id="loi" class="loi" role="alert"></p>
+        <button class="nut chinh to" type="submit">Viết đơn</button>
+      </div>
+    </form>
+    <div id="kq" hidden>
+      <h1 id="kq-tua" tabindex="-1">Đơn đã viết, chưa gửi</h1>
+      <div id="kq-than"></div>
+      <p id="loi-nhan" class="that-long" hidden></p>
+      <div class="hai-nut"><button id="viet-lai" class="nut" type="button">Viết lại</button><button id="don-khac" class="nut" type="button">Đơn khác</button></div>
+    </div>
+  </section>
+
+  <section id="trang-khe" hidden>
+    <h1>Máy dịch tin nhắn</h1>
+    <p class="mo">Từ câu trong đầu thành câu gửi được.</p>
+    <form id="may-dich">
+      <fieldset><legend class="an">Tình huống</legend><div id="nhom-nhan" class="chon ba"></div></fieldset>
+      <fieldset><legend class="an">Gửi cho ai</legend><div id="gui-ai" class="chon"></div></fieldset>
+    </form>
+    <div id="nhan-ds"></div>
+    <h2 class="muc-lon">Từ điển công sở</h2>
+    <p class="mo">Chiều ngược lại: nghe một đằng, hiểu một nẻo.</p>
+    <div id="the-tu" class="the-tu" aria-live="polite"><p class="nhan">Khi nghe</p><p id="tu-cau"></p><p class="nhan">hãy hiểu là</p><p id="tu-nghia"></p></div>
+    <button id="tu-khac" class="nut chinh to" type="button">Câu khác</button>
+    <details><summary id="tu-het"></summary><dl id="tu-ds"></dl></details>
+  </section>
+
+  <section id="trang-nam" hidden>
+    <form id="f-nam" novalidate>
+      <h1 id="nam-tua"></h1>
+      <p class="mo">Nhập vài con số ước chừng, nhận ảnh tổng kết một năm đi làm.</p>
+      <div class="the">
+        <div id="o-nam" class="doi"></div>
+        <p class="mo nho"><span id="nam-ky"></span> Giờ làm và ngày làm lấy từ trang Đồng hồ.</p>
+        <p id="nam-loi" class="loi" role="alert"></p>
+        <button class="nut chinh to" type="submit">Tổng kết</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="hoi-dap" aria-labelledby="hd-tua">
+    <h2 id="hd-tua">Hỏi đáp</h2>
+    <details><summary>Nút “Sếp tới!” làm gì?</summary><p>Bấm một cái, cả trang biến thành bảng tính, tên thẻ và biểu tượng cũng đổi theo. Bấm “Trang tính 2” ở góc dưới để quay lại. Trên máy tính có thể dùng phím Esc cho cả hai chiều. Nút này chỉ che màn hình trước mắt, không giấu được lịch sử duyệt web hay phần mềm theo dõi của công ty.</p></details>
+    <details><summary>Tiền công tính thế nào?</summary><p>Lấy lương tháng chia cho số ngày công của chính tháng này, rồi chia cho số giờ làm trong ngày, không tính nghỉ trưa. Ngày lễ vẫn hưởng lương nên không làm số tiền này đổi. Trang không biết thuế hay phụ cấp, nên con số chỉ để vui. Giá phở và cà phê cũng là ước chừng.</p></details>
+    <details><summary>Ngày lễ lấy từ đâu?</summary><p>Theo lịch nghỉ của công chức năm 2026 và 2027, gồm cả Ngày Văn hóa Việt Nam 24/11 (từ 2026) và Ngày Tổ quốc tri ân 27/7 (từ 2027). Công ty bạn có thể nghỉ khác, nhất là dịp Tết. Khi đó hãy nhập “Kỳ nghỉ riêng” trong phần giờ làm, hoặc bấm “Hôm nay vẫn làm”.</p></details>
+    <details><summary>Lương của tôi có bị gửi đi đâu không?</summary><p>Không. Mọi thứ chỉ nằm trong trình duyệt của bạn, trang tự chặn mọi kết nối gửi dữ liệu ra ngoài. Ảnh chia sẻ mặc định không có số tiền. Không có tài khoản, quảng cáo hay công cụ đếm lượt xem. Trang đặt trên GitHub Pages, nên GitHub vẫn thấy địa chỉ IP khi bạn mở trang. Muốn xóa sạch thì bấm “Xóa hết dữ liệu” trong phần giờ làm và lương.</p></details>
+    <details><summary>Lá đơn này nộp thật được không?</summary><p>Đừng. Đây là bản nháp cho vui, có in rõ trên ảnh. Muốn nghỉ thật thì xem hợp đồng và thời hạn báo trước, rồi viết một lá đơn tử tế.</p></details>
+    <details><summary>Tôi làm ca đêm thì sao?</summary><p>Trang chưa tính được ca qua nửa đêm. Ca nào nằm gọn trong một ngày thì dùng bình thường.</p></details>
+    <details><summary>Tôi thấy chán việc thật, không đùa nổi nữa</summary><p>Mệt vì công việc là chuyện thật, không phải do bạn yếu. Hãy kể với một người bạn tin. Kéo dài nhiều tuần, mất ngủ hoặc không còn sức cho việc mình thích thì nên gặp bác sĩ. Cần người lắng nghe, gọi đường dây Ngày Mai 096 306 1414 (13:00–20:30, thứ Tư đến Chủ nhật). Đang nguy cấp thì gọi 113 hoặc 115.</p></details>
+    <details><summary>Ai làm trang này?</summary><p><a href="https://viberace.github.io/">VibeRace</a>, chuỗi mini-app nhỏ làm cùng AI: miễn phí, riêng tư, không ép ai chạy đua. Đây là Tập #04, sau <a href="https://viberace.github.io/ChanChay/">Chán Chạy</a>, <a href="https://viberace.github.io/ChanDu/">Chán Đú</a> và <a href="https://viberace.github.io/ChanTet/">Chán Tết</a>. Góp ý và góp câu tại <a href="https://github.com/VibeRace/ChanViec/issues">GitHub</a>.</p></details>
+  </section>
+
+  <footer class="mo nho">
+    <p>Chán việc, nhưng mai vẫn đi làm. Trang mở cho vui, dữ liệu nằm trong trình duyệt này.</p>
+    <p>Chán Việc 1.0 · <a href="https://viberace.github.io/">VibeRace</a> · <a href="https://github.com/VibeRace/ChanViec">Mã nguồn</a> · Giấy phép MIT</p>
+  </footer>
+</main>
+<button id="sep" type="button" title="Phím tắt: Esc">Sếp tới!</button>
+</div>
+
+<div id="bang-tinh" tabindex="-1" hidden></div>
+<dialog id="hop-anh" aria-labelledby="hop-anh-tua"><h2 id="hop-anh-tua" tabindex="-1">Phiếu tự chấm công</h2><div id="hop-anh-than"></div><div class="hai-nut"><button class="nut" type="button" data-dong>Đóng</button><button id="sep-2" class="nut do" type="button">Sếp tới!</button></div></dialog>
+<div id="bao" role="status" hidden></div>
+<noscript><p class="khung">Trang này cần JavaScript để chạy đồng hồ.</p></noscript>
+</body>
+</html>

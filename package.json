@@ -1,0 +1,15 @@
+{
+  "name": "chanviec",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Đồng hồ đếm tới giờ về, lá đơn nghỉ việc không bao giờ gửi và nút “Sếp tới!”.",
+  "homepage": "https://viberace.github.io/ChanViec/",
+  "repository": "github:VibeRace/ChanViec",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "python3 -m http.server 8795 --bind 127.0.0.1 -d web",
+    "test": "node --test"
+  }
+}

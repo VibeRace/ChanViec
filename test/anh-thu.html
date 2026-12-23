@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}canvas{display:block}</style>
+<!-- Vẽ thử ảnh để xem bằng mắt: /test/anh-thu.html?phieu (mở từ thư mục gốc của repo). ?og là web/mau.png, ?icon là web/icon-180.png. Trang này không được đăng. -->
+<script type="module">
+import { veDon, vePhieu } from '../web/js/anh.js';
+import { vietDon, soDon } from '../web/js/don.js';
+import { HINH, veHinh } from '../web/js/hinh.js';
+const D = [['Còn tới giờ về', '1:12:40'], ['Đi vệ sinh có lương', '24 phút'], ['Lướt điện thoại', '38 phút'], ['Ngồi họp', '1 giờ 30 phút'], ['Đã kiếm được', '712.000đ']];
+const P = { tren: '23/12/2026', tua: 'Phiếu tự chấm công', duoi: 'ngày công đã trôi qua', nhanDanhHieu: 'Danh hiệu hôm nay' };
+const phieu = () => vePhieu({ ...P, so: '84%', mat: 'duoi', phan: 0.848, dong: D.slice(0, 4), danhHieu: 'Người biết giữ sức', dau: ['CHƯA', 'ĐƯỢC VỀ'] });
+const don = (o) => vietDon({ lyDo: 'nho', muc: 'vua', ten: 'Minh', conTet: 45, so: 14, ...o });
+const nen = (w, h) => { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = w; c.height = h; const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#1d7258'); g.addColorStop(1, '#0d3f31'); x.fillStyle = g; x.fillRect(0, 0, w, h); return [c, x]; };
+const M = {
+  phieu, phieu5: () => vePhieu({ ...P, so: '100%', mat: 'suong', phan: 1, dong: D, danhHieu: 'Chuyên viên lướt cao cấp', dau: ['ĐÃ', 'ĐƯỢC VỀ'] }),
+  don: () => veDon(don({}), 'Ngày 23/12/2026', soDon(14)),
+  dondai: () => veDon(don({ muc: 'nang', ten: 'Nguyễn Hoàng Bảo Trân Mỹ Lệ An', them: 'Lý do tự ghi rất dài để xem chữ có tràn xuống con dấu ở góc dưới bên phải hay là không nha' }), 'Ngày 23/12/2026', soDon(128)),
+  hinh: () => { const [c, x] = nen(1190, 560); x.fillStyle = '#f3f7f4'; x.fillRect(0, 0, 1190, 560); Object.keys(HINH).forEach((k, i) => { veHinh(x, k, 15 + (i % 7) * 168, 10 + Math.floor(i / 7) * 185, 150); x.fillStyle = '#000'; x.font = '15px system-ui'; x.fillText(k, 70 + (i % 7) * 168, 178 + Math.floor(i / 7) * 185); }); return c; },
+  og: () => {
+    const [c, x] = nen(1200, 630);
+    x.fillStyle = '#ffd84d'; x.font = '800 96px system-ui'; x.fillText('Chán Việc', 60, 150);
+    x.fillStyle = '#fff'; x.font = '600 38px system-ui'; x.fillText('nhưng mai vẫn đi làm.', 64, 212);
+    x.fillStyle = '#d7ebe1'; x.font = '500 33px system-ui'; ['Đồng hồ đếm tới giờ về,', 'lá đơn không bao giờ gửi,', 'và nút “Sếp tới!”.'].forEach((t, i) => x.fillText(t, 64, 296 + i * 46));
+    ['ngu', 'lam', 'duoi', 'suong'].forEach((k, i) => veHinh(x, k, 48 + i * 112, 498, 132));
+    const dan = (v, cx, cy, w, r) => { x.save(); x.translate(cx, cy); x.rotate(r); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 36; const h = (w * v.height) / v.width; x.drawImage(v, -w / 2, -h / 2, w, h); x.restore(); };
+    dan(M.don(), 1030, 346, 310, 0.07); dan(phieu(), 762, 322, 390, -0.04);
+    return c;
+  },
+  icon: () => { const [c, x] = nen(500, 500), i = new Image(); i.onload = () => { x.fillStyle = '#17614a'; x.fillRect(0, 0, 500, 500); x.drawImage(i, 0, 0, 500, 500); }; i.src = '../web/icon.svg'; return c; },
+};
+document.body.append(M[location.search.slice(1)]());
+</script>
